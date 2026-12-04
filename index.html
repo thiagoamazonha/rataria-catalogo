@@ -184,6 +184,63 @@
   #capa .bal.on{opacity:1}
   #capa .tu.hl img{outline:.7cqw solid #e8f400;outline-offset:.5cqw;border-radius:1cqw}
   @media (prefers-reduced-motion:reduce){#capa .mao{transition:none}#capa .mao.tap,#capa .rip.go{animation:none}}
+
+  /* ===== versao computador (telas largas) ===== */
+  #rcol{display:none}
+  #capa>*:not(#capaD):not(.dica){display:none!important}
+  #capaD{display:block;position:absolute;inset:0;overflow:auto;padding:14px 4% 90px;background:radial-gradient(120% 34% at 50% 0%,#5c0b13 0%,#101012 70%)}
+  #capaD .top2{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  #capaD .top2 img{height:38px;width:auto}
+  #capaD h2{margin:0;font:600 clamp(17px,5.4vw,22px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  #capaD .top2 small{display:block;font-size:10px;letter-spacing:.16em;opacity:.7;margin-top:5px}
+  #capaD .cg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+  #capaD .cell{display:block;color:#fff;text-decoration:none;font-size:10px;letter-spacing:.08em;text-align:center;line-height:1.25}
+  #capaD .cell .im{display:block;position:relative;margin-bottom:5px}
+  #capaD .cell img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#222;border:1px solid rgba(255,255,255,.12)}
+  #capaD .cell.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+  #capaD .cell.big .im{flex:1;min-height:0}
+  #capaD .cell.big img{height:100%;aspect-ratio:auto}
+  #capaD .lc{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);white-space:nowrap;background:#c8102e;color:#fff;font:800 9.5px/1 "Barlow Condensed","Segoe UI",sans-serif;font-style:normal;letter-spacing:.14em;padding:4px 8px 4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  #capaD .cell.big .lc{font-size:12px;padding:5px 11px 5px 12px;bottom:10px}
+  #capaD .cell.big span{font-size:12px;letter-spacing:.14em;font-weight:600}
+  #capaD .cell.hl .im img{outline:2px solid #e8f400;outline-offset:2px}
+  @media (min-width:1000px) and (min-height:560px){
+    body{--sw:min(100vw,47.6dvh);--rw:400px}
+    body.capa-on #stage,body.lista-on #stage{width:min(96vw,1180px);aspect-ratio:auto;height:100dvh;top:0;transform:none}
+    body.lista-on .lista{grid-template-columns:repeat(6,1fr);gap:14px 10px}
+    body.lista-on #classicos .in{padding-left:3%;padding-right:3%}
+    @keyframes pulo{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.05)}65%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(-7px) scale(1.04)}}
+    .lista a,#capaD .cell,#rail a{transition:box-shadow .2s;position:relative}
+    .lista a:hover,#capaD .cell:hover,#rail a:hover{animation:pulo .45s ease-out forwards;z-index:5}
+    .lista a:hover .im,#capaD .cell:hover .im,#rail a:hover{box-shadow:0 14px 28px rgba(0,0,0,.6)}
+    @media (prefers-reduced-motion:reduce){.lista a:hover,#capaD .cell:hover,#rail a:hover{animation:none}}
+    /* capa */
+    #capa .dica{display:none!important}
+    #capaD{padding:22px 3% 40px;background:radial-gradient(110% 40% at 50% 0%,#5c0b13 0%,#101012 70%)}
+    #capaD .top2{gap:22px;margin:0 0 18px}#capaD .top2 img{height:54px}
+    #capaD h2{font-size:clamp(22px,2.6vw,34px);letter-spacing:.16em}#capaD .top2 small{font-size:12px;letter-spacing:.2em}
+    #capaD .cg{grid-template-columns:repeat(6,1fr);gap:14px 10px}
+    #capaD .cell{font-size:11px}
+    #capaD .cell.big .lc{font-size:13px;padding:6px 12px 6px 13px;bottom:12px}#capaD .cell.big span{font-size:14px}
+    /* pagina da estampa: camisa a esquerda, sacola + outras estampas a direita */
+    body.est-on #stage{position:absolute;margin:0;left:calc(50% - (var(--sw) + 24px + var(--rw))/2)}
+    body.est-on #rcol{display:flex;flex-direction:column;gap:14px;position:fixed;top:18px;bottom:18px;width:var(--rw);left:calc(50% - (var(--sw) + 24px + var(--rw))/2 + var(--sw) + 24px)}
+    #side{display:block;background:#141416;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;flex:none}
+    #side h3,#rail small{display:block;font-size:11px;letter-spacing:.2em;opacity:.7;margin:0 0 10px;font-weight:600}
+    #side .it{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
+    #side .it small{display:block;opacity:.65;font-size:11px;margin-top:2px}
+    #side .vz{font-size:13px;opacity:.7;margin:0}
+    #side .tt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;margin-top:6px}
+    #side .tt b{font-size:22px}
+    #side .btn{display:block;text-align:center;margin-top:12px;padding:14px}
+    #side p.n{font-size:11px;opacity:.6;margin:8px 0 0;line-height:1.4}
+    #rail{display:block;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:6px 4px 4px 0}
+    #rail .rg{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+    #rail a{display:block;border:2px solid transparent;border-radius:8px;overflow:visible;background:#222;opacity:.9}
+    #rail a:hover{opacity:1}#rail a.cur{border-color:#e8f400;opacity:1}
+    #rail img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px}
+    #rail em{position:absolute;left:0;right:0;bottom:0;font:800 9px/1 "Barlow Condensed","Segoe UI",sans-serif;font-style:normal;letter-spacing:.12em;text-align:center;background:#c8102e;padding:4px 0;border-radius:0 0 6px 6px}
+  }
 </style>
 </head>
 <body>
@@ -196,6 +253,7 @@
     <div class="grid u"><a class="tu" href="#nmnd" aria-label="NINGUÉM MORRE NOS DEVENDO"><img src="img/n_nmnd.webp" alt="NINGUÉM MORRE NOS DEVENDO"></a><a class="tu" href="#ozzy" aria-label="OZZY"><img src="img/n_ozzy.webp" alt="OZZY"></a><a class="tu" href="#pulgar" aria-label="PULGAR"><img src="img/n_pulgar.webp" alt="PULGAR"></a><a class="tu" href="#tetra" aria-label="TETRA"><img src="img/n_tetra.webp" alt="TETRA"></a><a class="tu" href="#samurai" aria-label="SAMURAI DE QUINTINO"><img src="img/n_samurai.webp" alt="SAMURAI DE QUINTINO"></a><a class="tu" href="#mussum" aria-label="MUSSUM"><img src="img/n_mussum.webp" alt="MUSSUM"></a><a class="tu" href="#bob" aria-label="BOB"><img src="img/n_bob.webp" alt="BOB"></a><a class="tu" href="#paqueta" aria-label="PAQUETÁ"><img src="img/n_paqueta.webp" alt="PAQUETÁ"></a><a class="tu" href="#otopatamar" aria-label="OTOPATAMAR"><img src="img/n_otopatamar.webp" alt="OTOPATAMAR"></a><a class="tu" href="#quatroxcinco" aria-label="4x5"><img src="img/n_quatroxcinco.webp" alt="4x5"></a><a class="tu" href="#time25" aria-label="TIME 2025"><img src="img/n_time25.webp" alt="TIME 2025"></a><a class="tu" href="#adriano" aria-label="ADRIANO"><img src="img/n_adriano.webp" alt="ADRIANO"></a><a class="tu" href="#flakurt" aria-label="FLAKURT"><img src="img/n_flakurt.webp" alt="FLAKURT"></a><a class="tu" href="#copa87" aria-label="87"><img src="img/n_copa87.webp" alt="87"></a><a class="tu" href="#zico10" aria-label="ZICO 10"><img src="img/n_zico10.webp" alt="ZICO 10"></a><a class="tu" href="#maosanta" aria-label="MÃO SANTA"><img src="img/n_maosanta.webp" alt="MÃO SANTA"></a></div>
     <div class="dica" aria-hidden="true"><i class="rip"></i><svg class="mao" viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.69-5.1c.01-.06.02-.13.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><span class="bal">TOQUE PARA VER NA CAMISA</span></div>
     <a class="clas" href="#classicos">VER TODOS OS MODELOS ›</a>
+    <div id="capaD"></div>
   </section>
 
   <section class="page" id="classicos" aria-label="Modelos clássicos">
@@ -277,6 +335,7 @@
     </div>
   </div>
 </div>
+<div id="rcol"><aside id="side" aria-label="Sacola"></aside><aside id="rail" aria-label="Outras estampas"></aside></div>
 <script>
 /* ---------- CONFIGURAR ---------- */
 // WhatsApp com DDI+DDD+numero, so digitos (ex.: "5592999999999"). Vazio = o cliente escolhe o contato.
@@ -366,7 +425,7 @@ function desenhaSacola(){
   document.getElementById('bagval').textContent=REAL(n*PRECO);
   baglist.innerHTML=sacola.map((x,i)=>{ const e=ESTAMPAS.find(y=>y.id===x.id);
     return `<div class="item"><div class="nm">${e.nome}<small>${x.c?x.c.toUpperCase()+' · ':''}TAMANHO ${x.t} · ${REAL(PRECO)}</small></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Tirar uma">${x.q===1?'×':'−'}</button><span>${x.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Mais uma">+</button></div></div>`; }).join('');
-  atualizaLink();
+  atualizaLink(); renderSide();
 }
 baglist.addEventListener('click',e=>{ const b=e.target.closest('[data-q]'); if(!b) return; const x=sacola[+b.dataset.q]; x.q+=+b.dataset.d;
   if(x.q<=0) sacola.splice(+b.dataset.q,1); salva(); desenhaSacola(); });
@@ -453,6 +512,7 @@ function zUp(e){ const had=ptrs.delete(e.pointerId);
 zwrap.addEventListener('pointerup',zUp); zwrap.addEventListener('pointercancel',zUp);
 
 function show(){
+  if(location.hash==='#classicos'){ location.replace(location.pathname+location.search+'#capa'); return; }
   const id=(location.hash||'#capa').slice(1);
   const alvo=document.getElementById(id)||document.getElementById('capa');
   if(alvo.id==='capa'){ window.iniciaDica&&window.iniciaDica(); } else { window.paraDica&&window.paraDica(); }
@@ -460,7 +520,7 @@ function show(){
   if(alvo.id==='capa'){ } else if(alvo.dataset.next){ carrega(alvo.id); [alvo.dataset.next,alvo.dataset.prev].forEach(h=>{ if(h&&h!=='#capa'&&h!=='#classicos'&&document.getElementById(h.slice(1))) carrega(h.slice(1)); }); }
  if(ESTAMPAS.some(e=>e.id===alvo.id)) setTimeout(()=>preZoom(alvo.id),500); stage.scrollLeft=0; stage.scrollTop=0;
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p===alvo));
-  document.body.classList.toggle('capa-on',alvo.id==='capa');
+  document.body.classList.toggle('capa-on',alvo.id==='capa'); atualizaLateral(alvo.id);
   if(alvo.id!=='tabela') fecha();
   desenhaSacola();
 }
@@ -468,17 +528,17 @@ function show(){
 (function(){
   const capa=document.getElementById('capa'), dica=capa.querySelector('.dica'), mao=dica.querySelector('.mao'),
         rip=dica.querySelector('.rip'), bal=dica.querySelector('.bal');
-  const tiles=[...capa.querySelectorAll('.grid.u .tu')], seq=[0];
+  const T=()=>[capa.querySelector('#capaD .cell.big')].filter(Boolean), seq=[0];
   const KEY='rataria_dica';
   let run=0;
   const jaViu=()=>{ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } };
   const marca=()=>{ try{ localStorage.setItem(KEY,'1'); }catch(e){} };
   const dorme=ms=>new Promise(r=>setTimeout(r,ms));
-  function pos(i){ const s=stage.getBoundingClientRect(), r=tiles[i].getBoundingClientRect();
+  function pos(i){ const s=stage.getBoundingClientRect(), r=T()[i].getBoundingClientRect();
     return {x:r.left-s.left+r.width/2, y:r.top-s.top+r.height*.5, base:r.bottom-s.top, w:s.width}; }
-  function para(){ run++; dica.classList.remove('on'); bal.classList.remove('on'); tiles.forEach(t=>t.classList.remove('hl')); }
+  function para(){ run++; dica.classList.remove('on'); bal.classList.remove('on'); T().forEach(t=>t.classList.remove('hl')); }
   async function inicia(){
-    para(); if(jaViu()) return;
+    para(); if(jaViu()||!T().length||innerWidth>=1000) return;
     marca(); const meu=run; await dorme(1700); if(meu!==run) return;
     dica.classList.add('on');
     const mw=mao.getBoundingClientRect().width; const move=(x,y)=>{ mao.style.transform=`translate(${x-mw*.48}px,${y-mw*.23}px)`; };
@@ -489,18 +549,35 @@ function show(){
         const p=pos(i); move(p.x,p.y); await dorme(900); if(meu!==run) return;
         mao.classList.remove('tap'); rip.classList.remove('go'); void mao.offsetWidth;
         mao.classList.add('tap'); rip.style.left=p.x+'px'; rip.style.top=p.y+'px'; rip.classList.add('go');
-        tiles[i].classList.add('hl');
+        T()[i].classList.add('hl');
         bal.style.left=Math.min(Math.max(p.x-bal.offsetWidth/2, p.w*.04), p.w*.96-bal.offsetWidth)+'px';
         bal.style.top=(p.base+p.w*.025)+'px'; bal.classList.add('on');
         await dorme(3200); if(meu!==run) return;
-        bal.classList.remove('on'); tiles[i].classList.remove('hl'); await dorme(250);
+        bal.classList.remove('on'); T()[i].classList.remove('hl'); await dorme(250);
       }
     }
     para();
   }
-  capa.addEventListener('pointerdown',e=>{ if(e.target.closest('.tu')) marca(); para(); });
+  capa.addEventListener('pointerdown',e=>{ if(e.target.closest('.cell')) marca(); para(); });
   window.iniciaDica=inicia; window.paraDica=para;
 })();
+
+// ---- versao computador: miniaturas e sacola lateral
+const railEl=document.getElementById('rail'), sideEl=document.getElementById('side');
+railEl.innerHTML='<small>OUTRAS ESTAMPAS</small><div class="rg">'+ESTAMPAS.map(e=>`<a href="#${e.id}" data-id="${e.id}" aria-label="${e.nome}"><img loading="lazy" src="img/t_${e.id}.webp" alt="">${e.cl?'':'<em>LANÇAMENTO</em>'}</a>`).join('')+'</div>';
+
+const capaD=document.getElementById('capaD'); const ordem=[ESTAMPAS[0],...ESTAMPAS.slice(1)];
+capaD.innerHTML='<div class="top2"><img src="img/logo_h.webp" alt="Rataria"><div><h2>Catálogo Rataria</h2><small>5 LANÇAMENTOS + 22 MODELOS</small></div></div><div class="cg">'+ordem.map((e,i)=>`<a class="cell${i===0?' big':''}" href="#${e.id}" aria-label="${e.nome}"><b class="im"><img ${i===0?'':'loading="lazy" '}src="${i===0?'img/'+e.id+'.jpg':'img/t_'+e.id+'.webp'}" alt="">${e.cl?'':'<em class="lc">LANÇAMENTO</em>'}</b><span>${e.nome}</span></a>`).join('')+'</div>';
+capaD.addEventListener('scroll',()=>{ window.paraDica&&window.paraDica(); },{passive:true});
+function renderSide(){ if(!sideEl) return; const n=qtd();
+  sideEl.innerHTML='<h3>SUA SACOLA</h3>'+(n===0?'<p class="vz">Sua sacola está vazia. Escolha uma estampa e toque em QUERO ESTA.</p>':
+    sacola.map(x=>{ const e=ESTAMPAS.find(y=>y.id===x.id); return `<div class="it"><span>${x.q}x ${e.nome}<small>${x.c?x.c.toUpperCase()+' · ':''}TAMANHO ${x.t}</small></span><span>${REAL(PRECO*x.q)}</span></div>`; }).join('')+
+    `<div class="tt"><span>TOTAL</span><b>${REAL(n*PRECO)}</b></div><a class="btn buy" href="#sacola">FINALIZAR PEDIDO</a><p class="n">Você informa o CEP e envia o pedido pelo WhatsApp na próxima tela.</p>`); }
+function atualizaLateral(id){
+  const est=ESTAMPAS.some(e=>e.id===id);
+  document.body.classList.toggle('est-on',est); document.body.classList.toggle('lista-on',id==='classicos'); 
+  railEl.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));
+  const c=railEl.querySelector('a.cur'); if(c) c.scrollIntoView({block:'nearest'}); }
 addEventListener('hashchange',show); show();
 
 let x0=null;
