@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap">
 <meta property="og:title" content="Catálogo Rataria – Lançamentos e Modelos Clássicos">
 <meta property="og:description" content="Toque na estampa, escolha o tamanho e chame no WhatsApp.">
 <meta property="og:type" content="website">
@@ -36,6 +37,11 @@
   .btn{font-weight:600;font-size:clamp(12px,3.4vw,16px);line-height:1;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);
        border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:13px 16px;cursor:pointer;backdrop-filter:blur(6px);letter-spacing:.04em;white-space:nowrap;font-family:inherit}
   .btn:focus-visible,.chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .bar.b2{z-index:3;flex-wrap:wrap;row-gap:12px;padding-top:44px}
+  .bar.b2 .lk{flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:14px;font-size:clamp(11px,3vw,13px);letter-spacing:.14em;font-weight:600}
+  .bar.b2 .lk a{color:#fff;text-decoration:underline;text-underline-offset:4px;opacity:.9;padding:6px 4px}
+  .bar.b2 .lk i{width:1px;height:12px;background:rgba(255,255,255,.4)}
+  .bar.b2 .btn{padding:13px 12px}.bar.b2 .buy{padding:14px 14px}
   .buy{background:var(--red);border-color:var(--red);padding:14px 20px;font-weight:700}
   .top{position:absolute;top:calc(12px + env(safe-area-inset-top));left:4%;right:4%;display:flex;justify-content:space-between;color:#fff;font-size:12px;letter-spacing:.2em;opacity:.8}
   .dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:#fff}
@@ -122,7 +128,7 @@
   #zimg.lq{filter:blur(8px);width:100%;height:100%}
   #zimg{transition:filter .35s;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;will-change:transform}
   .zdica{margin:0;text-align:center;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6);padding:8px 0 2px}
-  #capa .clas{position:absolute;left:50%;top:164cqw;transform:translateX(-50%);color:#fff;text-decoration:none;font-size:3.4cqw;letter-spacing:1.2cqw;opacity:.92;padding:2.2cqw 4cqw;white-space:nowrap;border-top:1px solid rgba(255,255,255,.3)}
+  #capa .clas{position:absolute;left:50%;top:197cqw;transform:translateX(-50%);color:#fff;text-decoration:none;font-size:3.4cqw;letter-spacing:1.2cqw;opacity:.92;padding:2.2cqw 4cqw;white-space:nowrap;border-top:1px solid rgba(255,255,255,.3)}
   #capa .clas:hover,#capa .clas:focus-visible{opacity:1;outline:0}
   .cchips{display:flex;gap:8px;margin-bottom:14px}.cchips .chip{flex:1;padding:13px 4px;font-size:14px}
   .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(128,128,128,.7)}
@@ -138,23 +144,64 @@
   #classicos .bar{background:linear-gradient(transparent,#101012 55%)}
   .zhint{pointer-events:auto;background:rgba(0,0,0,.35);border:0;font-family:inherit;cursor:pointer;padding:6px 8px;border-radius:999px}
   .zbot{padding:8px 4% calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+
+  /* ===== melhorias de layout ===== */
+  #stage{width:min(100vw,47.6dvh);aspect-ratio:100/210}
+  .fig{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:9/16;z-index:1;
+       -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%)}
+  .page .top,.page .zhint{z-index:3}
+  .nova{position:absolute;z-index:2;left:4%;top:calc(66px + env(safe-area-inset-top));background:var(--red);color:#fff;font:800 11px/1 "Barlow Condensed","Segoe UI",sans-serif;letter-spacing:.2em;padding:6px 10px 6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  #classicos h2{margin:6px 0 6px;font:600 clamp(20px,6vw,28px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.14em}
+  .lista .im{display:block;position:relative;margin-bottom:5px}
+  .lista .im img{margin-bottom:0}
+  .lista .lc{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);white-space:nowrap;background:#c8102e;color:#fff;font:800 9.5px/1 "Barlow Condensed","Segoe UI",sans-serif;font-style:normal;letter-spacing:.14em;padding:4px 8px 4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+
+  /* ===== capa: destaque + mosaico ===== */
+  body.capa-on #stage{width:min(100vw,47.6dvh);aspect-ratio:100/210}
+  #capa{background:radial-gradient(110% 60% at 50% 38%,#7a0f1a 0%,#2a0a0e 44%,#050506 80%)}
+  #capa .logoh{position:absolute;left:50%;top:4cqw;width:29cqw;height:auto;transform:translateX(-50%)}
+  #capa .dest{position:absolute;left:9cqw;top:19cqw;width:37.5cqw;display:block}
+  #capa .dest img{width:100%;height:auto;display:block;filter:drop-shadow(0 1.6cqw 2.6cqw rgba(0,0,0,.65))}
+  #capa .destnv{left:27.75cqw;top:78.5cqw;bottom:auto}
+  #capa .nv{position:absolute;transform:translateX(-50%);white-space:nowrap;background:#c8102e;color:#fff;font:800 2.6cqw/1 "Barlow Condensed","Segoe UI",sans-serif;font-style:normal;letter-spacing:.35cqw;padding:.8cqw 1.8cqw .8cqw 2.1cqw;border-radius:999px;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.5)}
+  #capa .grid{position:absolute;display:grid}
+  #capa .grid.u.r{top:19cqw;left:49cqw;right:9cqw;grid-template-columns:repeat(2,1fr);grid-auto-rows:30cqw;gap:2cqw}
+  #capa .grid.u:not(.r){top:86cqw;left:9cqw;right:9cqw;grid-template-columns:repeat(4,1fr);gap:1.6cqw 2.2cqw}
+  #capa .grid a{display:block;position:relative}
+  #capa .tu img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.6))}
+  #capa .grid:not(.r) .tu img{height:auto;aspect-ratio:.74}
+  #capa .clas{position:absolute;left:50%;top:197cqw;transform:translateX(-50%);color:#fff;text-decoration:none;font-size:2.9cqw;letter-spacing:.9cqw;border:1px solid #fff;border-radius:1.6cqw;padding:1.9cqw 5cqw;white-space:nowrap}
+/* ===== v7: dica animada na capa (mao toca numa estampa e aparece o aviso) ===== */
+  #capa .dica{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s}
+  #capa .dica.on{opacity:1}
+  #capa .mao{position:absolute;left:0;top:0;width:12cqw;height:12cqw;fill:#fff;stroke:#111;stroke-width:.6;paint-order:stroke;filter:drop-shadow(0 .8cqw 1.4cqw rgba(0,0,0,.7));transform-origin:48% 23%;transition:transform .8s cubic-bezier(.45,0,.2,1)}
+  #capa .mao.tap{animation:maotap .5s ease-out}
+  @keyframes maotap{0%{scale:1}40%{scale:.82}100%{scale:1}}
+  #capa .rip{position:absolute;left:0;top:0;width:10cqw;height:10cqw;margin:-5cqw 0 0 -5cqw;border-radius:50%;border:.7cqw solid #e8f400;opacity:0}
+  #capa .rip.go{animation:rip .7s ease-out}
+  @keyframes rip{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+  #capa .bal{position:absolute;left:0;top:0;white-space:nowrap;background:#e8f400;color:#111;font:800 3.3cqw/1 "Barlow Condensed","Segoe UI",sans-serif;letter-spacing:.35cqw;padding:1.5cqw 3cqw 1.5cqw 3.4cqw;border-radius:999px;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.55);opacity:0;transition:opacity .25s}
+  #capa .bal.on{opacity:1}
+  #capa .tu.hl img{outline:.7cqw solid #e8f400;outline-offset:.5cqw;border-radius:1cqw}
+  @media (prefers-reduced-motion:reduce){#capa .mao{transition:none}#capa .mao.tap,#capa .rip.go{animation:none}}
 </style>
 </head>
 <body>
 <div id="stage">
   <section class="page on" id="capa" aria-label="Capa">
-    <img class="logo" src="img/logo.webp" alt="Rataria">
-    <h1>LANÇAMENTOS</h1>
-    <div id="arts"></div>
-    <div class="who" id="who" aria-live="polite"></div>
-    <p class="hint">TOQUE NA ESTAMPA QUE VOCÊ QUER</p>
-    <a class="clas" href="#classicos">MODELOS CLÁSSICOS ›</a>
+    <img class="logoh" src="img/logo_h.webp" alt="Rataria">
+    <a class="dest" id="dest" href="#decacampeao" aria-label="DECACAMPEÃO"><img src="img/arte_decacampeao.webp" alt="DECACAMPEÃO"></a>
+    <b class="nv destnv">LANÇAMENTO</b>
+    <div class="grid u r"><a class="tu" href="#arrasca" aria-label="ARRASCA"><img src="img/arte_arrasca.webp" alt="ARRASCA"></a><a class="tu" href="#samu" aria-label="CHAMA O SAMU"><img src="img/arte_samu.webp" alt="CHAMA O SAMU"></a><a class="tu" href="#jorginho" aria-label="JORGINHO"><img src="img/arte_jorginho.webp" alt="JORGINHO"></a><a class="tu" href="#romario" aria-label="ROMÁRIO"><img src="img/arte_romario.webp" alt="ROMÁRIO"></a></div>
+    <div class="grid u"><a class="tu" href="#nmnd" aria-label="NINGUÉM MORRE NOS DEVENDO"><img src="img/n_nmnd.webp" alt="NINGUÉM MORRE NOS DEVENDO"></a><a class="tu" href="#ozzy" aria-label="OZZY"><img src="img/n_ozzy.webp" alt="OZZY"></a><a class="tu" href="#pulgar" aria-label="PULGAR"><img src="img/n_pulgar.webp" alt="PULGAR"></a><a class="tu" href="#tetra" aria-label="TETRA"><img src="img/n_tetra.webp" alt="TETRA"></a><a class="tu" href="#samurai" aria-label="SAMURAI DE QUINTINO"><img src="img/n_samurai.webp" alt="SAMURAI DE QUINTINO"></a><a class="tu" href="#mussum" aria-label="MUSSUM"><img src="img/n_mussum.webp" alt="MUSSUM"></a><a class="tu" href="#bob" aria-label="BOB"><img src="img/n_bob.webp" alt="BOB"></a><a class="tu" href="#paqueta" aria-label="PAQUETÁ"><img src="img/n_paqueta.webp" alt="PAQUETÁ"></a><a class="tu" href="#otopatamar" aria-label="OTOPATAMAR"><img src="img/n_otopatamar.webp" alt="OTOPATAMAR"></a><a class="tu" href="#quatroxcinco" aria-label="4x5"><img src="img/n_quatroxcinco.webp" alt="4x5"></a><a class="tu" href="#time25" aria-label="TIME 2025"><img src="img/n_time25.webp" alt="TIME 2025"></a><a class="tu" href="#adriano" aria-label="ADRIANO"><img src="img/n_adriano.webp" alt="ADRIANO"></a><a class="tu" href="#flakurt" aria-label="FLAKURT"><img src="img/n_flakurt.webp" alt="FLAKURT"></a><a class="tu" href="#copa87" aria-label="87"><img src="img/n_copa87.webp" alt="87"></a><a class="tu" href="#zico10" aria-label="ZICO 10"><img src="img/n_zico10.webp" alt="ZICO 10"></a><a class="tu" href="#maosanta" aria-label="MÃO SANTA"><img src="img/n_maosanta.webp" alt="MÃO SANTA"></a></div>
+    <div class="dica" aria-hidden="true"><i class="rip"></i><svg class="mao" viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.69-5.1c.01-.06.02-.13.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><span class="bal">TOQUE PARA VER NA CAMISA</span></div>
+    <a class="clas" href="#classicos">VER TODOS OS MODELOS ›</a>
   </section>
 
   <section class="page" id="classicos" aria-label="Modelos clássicos">
     <div class="in">
       <small>RATARIA · COLEÇÃO</small>
-      <h2>Modelos clássicos</h2>
+      <h2>Todos os modelos</h2>
       <div class="red"></div>
       <div class="lista" id="lista"></div>
     </div>
@@ -237,6 +284,7 @@
 const WHATS = { padrao: "5592988530334", ana: "", bruno: "" };
 const PRETA = {n:"Preta",k:"#111"};
 const ESTAMPAS = [
+  { id:"decacampeao", nome:"DECACAMPEÃO", costas:[13,26.8,32,32], frente:[79,40,14,7.5] },
   { id:"arrasca",  nome:"ARRASCA",      costas:[12.5,27,36,30],  frente:[79,38,12,9]  },
   { id:"samu",     nome:"CHAMA O SAMU", costas:[11,26.5,42,34],  frente:[80,43,18,7]  },
   { id:"jorginho", nome:"JORGINHO",     costas:[9.7,29.5,36,24.5], frente:[77,41,12,8] },
@@ -270,29 +318,30 @@ const TAMANHOS = [["PP",46,65],["P",49,67],["M",52,69],["G",55,71],["GG",58,73],
 const stage = document.getElementById('stage');
 const vend = new URLSearchParams(location.search).get('v');
 const fone = WHATS[vend] ?? WHATS.padrao;
-let atual = null, tamanho = null, cor = null, ultima = 'capa';
+let atual = null, tamanho = null, cor = null, ultima = 'capa', atualId = 'capa';
 const NOVAS = ESTAMPAS.filter(e=>!e.cl), CLAS = ESTAMPAS.filter(e=>e.cl);
 
 [NOVAS,CLAS].forEach(grp=>grp.forEach((e,i)=>{
   const cl=!!e.cl, n=grp.length, idx=ESTAMPAS.indexOf(e);
-  const prev = i===0 ? (cl?'#classicos':'#capa') : '#'+grp[i-1].id;
-  const next = i===n-1 ? (cl?'#classicos':'#capa') : '#'+grp[i+1].id;
+  const prev = i===0 ? (cl?'#'+NOVAS[NOVAS.length-1].id:'#capa') : '#'+grp[i-1].id;
+  const next = i===n-1 ? (cl?'#classicos':'#'+CLAS[0].id) : '#'+grp[i+1].id;
   const marca = cl ? `<span>${i+1} / ${n}</span>` : `<span class="dots">${grp.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span>`;
   const s = document.createElement('section');
   s.className='page'; s.id=e.id; s.dataset.prev=prev; s.dataset.next=next;
-  s.innerHTML = `<img class="bg" id="bg-${e.id}" data-src="img/${e.id}.jpg" alt="${e.nome}">
-    <div class="top"><span>${e.nome}</span>${marca}</div>
+  s.innerHTML = `<div class="fig"><img class="bg" id="bg-${e.id}" data-src="img/${e.id}.jpg" alt="${e.nome}">
+    <div class="top"><span>${e.nome}</span>${marca}</div>${cl?'':'<b class="nova">LANÇAMENTO</b>'}
     <button class="zhint" type="button" data-z="costas" data-id="${e.id}">TOQUE NA ESTAMPA PARA AMPLIAR</button>
     <button class="zhot back" type="button" data-z="costas" data-id="${e.id}" aria-label="Ampliar estampa das costas" style="left:${e.costas[0]}%;top:${e.costas[1]}%;width:${e.costas[2]}%;height:${e.costas[3]}%"></button>
-    <button class="zhot" type="button" data-z="frente" data-id="${e.id}" aria-label="Ampliar estampa da frente" style="left:${e.frente[0]}%;top:${e.frente[1]}%;width:${e.frente[2]}%;height:${e.frente[3]}%"></button>
-    <div class="bar">
-      <a class="btn" href="${cl?'#classicos':'#capa'}" aria-label="${cl?'Voltar à lista':'Voltar à capa'}">${cl?'← LISTA':'← CAPA'}</a>
+    <button class="zhot" type="button" data-z="frente" data-id="${e.id}" aria-label="Ampliar estampa da frente" style="left:${e.frente[0]}%;top:${e.frente[1]}%;width:${e.frente[2]}%;height:${e.frente[3]}%"></button></div>
+    <div class="bar b2">
+      <div class="lk"><a href="#capa">CAPA</a><i></i><a href="#classicos">TODOS OS MODELOS</a></div>
+      <a class="btn" href="${prev}" aria-label="Estampa anterior"${(i===0&&!cl)?' style="visibility:hidden" tabindex="-1" aria-hidden="true"':''}>← ANTERIOR</a>
       <button class="btn buy" type="button" data-e="${idx}">QUERO ESTA</button>
-      <a class="btn" href="${next}" aria-label="Próxima estampa">${i===n-1?(cl?'LISTA ›':'FIM ›'):'PRÓXIMA →'}</a>
+      <a class="btn" href="${next}" aria-label="Próxima estampa">${(i===n-1&&cl)?'LISTA ›':'PRÓXIMA →'}</a>
     </div>`;
   stage.appendChild(s);
 }));
-document.getElementById('lista').innerHTML = CLAS.map(e=>`<a href="#${e.id}"><img loading="lazy" src="img/t_${e.id}.webp" alt=""><span>${e.nome}</span></a>`).join('');
+document.getElementById('lista').innerHTML = [...NOVAS,...CLAS].map(e=>`<a href="#${e.id}"><b class="im"><img loading="lazy" src="img/t_${e.id}.webp" alt="">${e.cl?'':'<em class="lc">LANÇAMENTO</em>'}</b><span>${e.nome}</span></a>`).join('');
 function carrega(id){ const im=document.querySelector('#'+id+' img.bg'); if(im&&!im.getAttribute('src')) im.src=im.dataset.src; }
 
 const rows = document.getElementById('rows');
@@ -366,34 +415,6 @@ sheet.addEventListener('click',e=>{ if(e.target===sheet) fecha(); });
 document.getElementById('stab').onclick=()=>{ fecha(); marca(); location.hash='tabela'; };
 document.getElementById('tvolta').onclick=()=>{ location.hash=ultima; };
 
-const arts = document.getElementById('arts'), who = document.getElementById('who');
-const SLOTS = [{l:17,t:28,w:66,h:82},{l:7.5,t:117,w:27,h:36},{l:36.5,t:117,w:27,h:36},{l:65.5,t:117,w:27,h:36}];
-let foco = 0, timer = null, atualId = 'capa';
-NOVAS.forEach((e,i)=>{ const a=document.createElement('a'); a.className='art'; a.href='#'+e.id; a.dataset.i=i; a.setAttribute('aria-label',e.nome);
-  a.innerHTML=`<img src="img/arte_${e.id}.webp" alt="${e.nome}" draggable="false">`; arts.appendChild(a); });
-const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cxy = r => { const q=SLOTS[r]; return {x:q.l+q.w/2, y:q.t+q.h/2, w:q.w, h:q.h}; };
-function setSlot(a,r){ const q=SLOTS[r]; a.style.left=q.l+'cqw'; a.style.top=q.t+'cqw'; a.style.width=q.w+'cqw'; a.style.height=q.h+'cqw'; a.style.zIndex=r===0?2:1; a.dataset.r=r; }
-function layout(anim){ const n=NOVAS.length;
-  arts.querySelectorAll('.art').forEach(a=>{
-    const old = a.dataset.r===undefined ? null : +a.dataset.r, r=(+a.dataset.i-foco+n)%n;
-    setSlot(a,r);
-    if(!anim || old===null || old===r) return;
-    const A0=cxy(old), A1=cxy(r), volta=(old===0 && r===n-1), N=16, kf=[];
-    for(let k=0;k<=N;k++){ const t=k/N; let x,y;
-      if(volta){ const c={x:108,y:(A0.y+A1.y)/2}; x=(1-t)*(1-t)*A0.x+2*(1-t)*t*c.x+t*t*A1.x; y=(1-t)*(1-t)*A0.y+2*(1-t)*t*c.y+t*t*A1.y; }
-      else { x=A0.x+(A1.x-A0.x)*t; y=A0.y+(A1.y-A0.y)*t; }
-      const w=A0.w+(A1.w-A0.w)*t, h=A0.h+(A1.h-A0.h)*t;
-      kf.push({left:(x-w/2)+'cqw', top:(y-h/2)+'cqw', width:w+'cqw', height:h+'cqw',
-               opacity:(old===0?1:.82)+((r===0?1:.82)-(old===0?1:.82))*t, transform:`rotate(${volta&&!REDUCE?14*Math.sin(Math.PI*t):0}deg)`}); }
-    a.style.zIndex = volta ? 3 : (r===0 ? 2 : 1);
-    a.animate(kf,{duration:REDUCE?850:1100,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>{ a.style.zIndex=r===0?2:1; };
-  });
-  if(anim) setTimeout(()=>{ who.textContent = NOVAS[foco].nome; },450); else who.textContent = NOVAS[foco].nome; }
-function agenda(){ clearTimeout(timer);
-  timer=setTimeout(()=>{ if(atualId==='capa'){ foco=(foco+1)%NOVAS.length; layout(true); agenda(); } },5000); }
-stage.addEventListener('pointerdown',()=>{ if(atualId==='capa') agenda(); });
-layout(); agenda();
 
 const zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zwrap=document.getElementById('zwrap');
 const Z={id:null,lado:'costas',s:1,x:0,y:0}, ptrs=new Map();
@@ -434,16 +455,52 @@ zwrap.addEventListener('pointerup',zUp); zwrap.addEventListener('pointercancel',
 function show(){
   const id=(location.hash||'#capa').slice(1);
   const alvo=document.getElementById(id)||document.getElementById('capa');
-  const k=NOVAS.findIndex(e=>e.id===atualId);
-  if(alvo.id==='capa'){ if(k>=0){ const nf=(k+1)%NOVAS.length, passo=(nf===(foco+1)%NOVAS.length); foco=nf; layout(passo); } agenda(); } else { clearTimeout(timer); }
+  if(alvo.id==='capa'){ window.iniciaDica&&window.iniciaDica(); } else { window.paraDica&&window.paraDica(); }
   atualId=alvo.id; fechaZ();
-  if(alvo.id==='capa') NOVAS.forEach(e=>carrega(e.id));
-  else if(alvo.dataset.next){ carrega(alvo.id); [alvo.dataset.next,alvo.dataset.prev].forEach(h=>{ if(h&&h!=='#capa'&&h!=='#classicos'&&document.getElementById(h.slice(1))) carrega(h.slice(1)); }); }
+  if(alvo.id==='capa'){ } else if(alvo.dataset.next){ carrega(alvo.id); [alvo.dataset.next,alvo.dataset.prev].forEach(h=>{ if(h&&h!=='#capa'&&h!=='#classicos'&&document.getElementById(h.slice(1))) carrega(h.slice(1)); }); }
  if(ESTAMPAS.some(e=>e.id===alvo.id)) setTimeout(()=>preZoom(alvo.id),500); stage.scrollLeft=0; stage.scrollTop=0;
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p===alvo));
+  document.body.classList.toggle('capa-on',alvo.id==='capa');
   if(alvo.id!=='tabela') fecha();
   desenhaSacola();
 }
+// ---- dica animada da capa
+(function(){
+  const capa=document.getElementById('capa'), dica=capa.querySelector('.dica'), mao=dica.querySelector('.mao'),
+        rip=dica.querySelector('.rip'), bal=dica.querySelector('.bal');
+  const tiles=[...capa.querySelectorAll('.grid.u .tu')], seq=[0];
+  const KEY='rataria_dica';
+  let run=0;
+  const jaViu=()=>{ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } };
+  const marca=()=>{ try{ localStorage.setItem(KEY,'1'); }catch(e){} };
+  const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+  function pos(i){ const s=stage.getBoundingClientRect(), r=tiles[i].getBoundingClientRect();
+    return {x:r.left-s.left+r.width/2, y:r.top-s.top+r.height*.5, base:r.bottom-s.top, w:s.width}; }
+  function para(){ run++; dica.classList.remove('on'); bal.classList.remove('on'); tiles.forEach(t=>t.classList.remove('hl')); }
+  async function inicia(){
+    para(); if(jaViu()) return;
+    marca(); const meu=run; await dorme(1700); if(meu!==run) return;
+    dica.classList.add('on');
+    const mw=mao.getBoundingClientRect().width; const move=(x,y)=>{ mao.style.transform=`translate(${x-mw*.48}px,${y-mw*.23}px)`; };
+    const p0=pos(seq[0]); mao.style.transition='none'; move(p0.x, p0.y+60); mao.getBoundingClientRect(); mao.style.transition='';
+    for(let ciclo=0; ciclo<1; ciclo++){
+      for(const i of seq){
+        if(meu!==run) return;
+        const p=pos(i); move(p.x,p.y); await dorme(900); if(meu!==run) return;
+        mao.classList.remove('tap'); rip.classList.remove('go'); void mao.offsetWidth;
+        mao.classList.add('tap'); rip.style.left=p.x+'px'; rip.style.top=p.y+'px'; rip.classList.add('go');
+        tiles[i].classList.add('hl');
+        bal.style.left=Math.min(Math.max(p.x-bal.offsetWidth/2, p.w*.04), p.w*.96-bal.offsetWidth)+'px';
+        bal.style.top=(p.base+p.w*.025)+'px'; bal.classList.add('on');
+        await dorme(3200); if(meu!==run) return;
+        bal.classList.remove('on'); tiles[i].classList.remove('hl'); await dorme(250);
+      }
+    }
+    para();
+  }
+  capa.addEventListener('pointerdown',e=>{ if(e.target.closest('.tu')) marca(); para(); });
+  window.iniciaDica=inicia; window.paraDica=para;
+})();
 addEventListener('hashchange',show); show();
 
 let x0=null;
